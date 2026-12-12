@@ -1,0 +1,9 @@
+SMARTBIZ AI - BUSINESS INSIGHTS
+================================
+Top Product: Manual
+Top Product Revenue: 339241.29
+Top Country: United Kingdom
+Top Country Revenue: 17410196.12
+Best Month: 2011-11
+Best Month Revenue: 1503866.78
+Cleaned Records: 1028761
