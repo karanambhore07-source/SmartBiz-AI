@@ -22,3 +22,6 @@ Thumbs.db
 
 # VS Code settings
 .vscode/
+
+# Local database credentials
+website/db_config.py

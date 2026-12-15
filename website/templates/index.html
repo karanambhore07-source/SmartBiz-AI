@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBiz-AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>SmartBiz-AI</h2>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="#">Sales Analytics</a>
+            <a href="#">Products</a>
+            <a href="#">Customers</a>
+            <a href="#">Revenue Prediction</a>
+            <a href="#">AI Business Advisor</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <h1>Business Analytics Dashboard</h1>
+            <p>Welcome to your SmartBiz-AI platform</p>
+        </header>
+
+        <section class="cards">
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <h2 id="totalRevenue">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Customers</h3>
+        <h2 id="totalCustomers">Loading...</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Transactions</h3>
+        <h2 id="totalTransactions">Loading...</h2>
+    </div>
+
+</section>
+
+        <section class="chart-section">
+    <h2>Monthly Revenue Analytics</h2>
+
+    <div style="height: 350px;">
+        <canvas id="revenueChart"></canvas>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='chart.js') }}"></script>
+
+    </main>
+
+</div>
+
+</body>
+</html>

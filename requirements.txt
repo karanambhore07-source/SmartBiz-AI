@@ -4,3 +4,5 @@ openpyxl
 matplotlib
 seaborn
 jupyter
+flask
+mysql-connector-python
