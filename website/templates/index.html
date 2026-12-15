@@ -60,9 +60,29 @@
         <canvas id="revenueChart"></canvas>
     </div>
 </section>
+<!-- AI Business Advisor Section -->
+<section class="advisor-section">
+
+    <h2>AI Business Advisor</h2>
+
+    <p>
+        Get smart business insights and recommendations
+        based on your sales data.
+    </p>
+
+    <button id="advisorButton">
+        Generate Business Insights
+    </button>
+
+    <div id="advisorResults">
+        <p>Click the button to generate business insights.</p>
+    </div>
+
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="{{ url_for('static', filename='chart.js') }}"></script>
+<script src="{{ url_for('static', filename='advisor.js') }}"></script>
 
     </main>
 

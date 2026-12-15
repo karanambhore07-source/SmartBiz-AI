@@ -109,3 +109,64 @@ body {
         grid-template-columns: 1fr;
     }
 }
+/* AI Business Advisor */
+
+.advisor-section {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.advisor-section h2 {
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.advisor-section p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+#advisorButton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#advisorButton:hover {
+    background: #1d4ed8;
+}
+
+#advisorButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#advisorResults {
+    margin-top: 22px;
+}
+
+#advisorResults h3 {
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+
+#advisorResults ul {
+    padding-left: 22px;
+}
+
+#advisorResults li {
+    background: #f1f5f9;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 7px;
+    color: #334155;
+    line-height: 1.6;
+}
