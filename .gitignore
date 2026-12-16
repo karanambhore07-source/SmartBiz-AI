@@ -25,3 +25,11 @@ Thumbs.db
 
 # Local database credentials
 website/db_config.py
+
+# User uploaded business files
+data/uploads/
+.env.*
+
+
+# Ignore all uploaded company data
+/data/uploads/

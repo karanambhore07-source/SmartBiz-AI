@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartBiz-AI Dashboard</title>
 
+    <link rel="icon" type="image/svg+xml"
+          href="{{ url_for('static', filename='favicon.svg') }}">
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -19,11 +21,12 @@
 
         <nav>
             <a href="/" class="active">Dashboard</a>
-            <a href="#">Sales Analytics</a>
-            <a href="#">Products</a>
-            <a href="#">Customers</a>
-            <a href="#">Revenue Prediction</a>
-            <a href="#">AI Business Advisor</a>
+            <a href="#revenueAnalytics">Sales Analytics</a>
+            <a href="#revenueAnalytics">Products</a>
+            <a href="#dashboardCards">Customers</a>
+            <a href="#revenueAnalytics">Revenue Prediction</a>
+            <a href="#dataStudio">Data Studio</a>
+            <a href="#advisor">AI Business Advisor</a>
         </nav>
     </aside>
 
@@ -34,7 +37,7 @@
             <p>Welcome to your SmartBiz-AI platform</p>
         </header>
 
-        <section class="cards">
+        <section class="cards" id="dashboardCards">
 
     <div class="card">
         <h3>Total Revenue</h3>
@@ -53,15 +56,128 @@
 
 </section>
 
-        <section class="chart-section">
+<section class="upload-section" id="dataStudio">
+    <h2>Automatic Data &amp; Dashboard Studio</h2>
+    <p>Upload CSV or Excel data. SmartBiz-AI will clean the file and build a dashboard.</p>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+        <label for="dataFile">Choose CSV or Excel file</label>
+        <input id="dataFile" name="file" type="file" accept=".csv,.xlsx,.xls" required>
+        <button id="uploadButton" type="submit">Upload &amp; Clean Data</button>
+    </form>
+
+    <div id="uploadStatus" class="studio-status">No file uploaded.</div>
+
+    <div id="uploadedKpis" class="studio-kpis"></div>
+
+    <div id="analysisSuggestions" class="suggestion-list" hidden></div>
+
+    <div id="builderControls" class="builder-controls" hidden>
+        <h3>Choose columns and calculation</h3>
+        <label class="checkbox-label">
+            <input id="useFormula" type="checkbox">
+            Calculate using two columns
+        </label>
+        <div class="formula-row">
+            <label>
+                First numeric column
+                <select id="formulaLeft"></select>
+            </label>
+            <label>
+                Operation
+                <select id="formulaOperator">
+                    <option value="*">Multiply (×)</option>
+                    <option value="+">Add (+)</option>
+                    <option value="-">Subtract (−)</option>
+                    <option value="/">Divide (÷)</option>
+                </select>
+            </label>
+            <label>
+                Second numeric column
+                <select id="formulaRight"></select>
+            </label>
+        </div>
+        <div class="formula-row">
+            <label>
+                Numeric measure
+                <select id="dashboardMetric"></select>
+            </label>
+            <label>
+                Group/chart by
+                <select id="dashboardDimension"></select>
+            </label>
+            <label>
+                Chart style
+                <select id="dashboardChartType">
+                    <option value="bar">Bar</option>
+                    <option value="line">Line</option>
+                    <option value="pie">Pie</option>
+                    <option value="doughnut">Doughnut</option>
+                </select>
+            </label>
+            <label>
+                Aggregate by
+                <select id="dashboardAggregation">
+                    <option value="sum">Sum</option>
+                    <option value="average">Average</option>
+                    <option value="minimum">Minimum</option>
+                    <option value="maximum">Maximum</option>
+                    <option value="count">Count</option>
+                </select>
+            </label>
+        </div>
+
+        <h3>Data slicers — filter by any column</h3>
+        <div id="columnSlicers" class="slicer-grid"></div>
+    </div>
+
+    <label for="dashboardCommand">Tell the dashboard what to build</label>
+    <div class="command-row">
+        <input
+            id="dashboardCommand"
+            type="text"
+            placeholder="Example: Show revenue by region as a bar chart"
+        >
+        <button id="buildDashboardButton" type="button">Build Dashboard</button>
+    </div>
+
+    <a id="cleanedDownload" class="action-button" href="#" hidden>Download Cleaned CSV</a>
+
+    <div id="dynamicChartContainer" class="dynamic-chart">
+        <canvas id="dynamicDataChart"></canvas>
+    </div>
+</section>
+
+        <section class="chart-section" id="revenueAnalytics">
     <h2>Monthly Revenue Analytics</h2>
 
     <div style="height: 350px;">
         <canvas id="revenueChart"></canvas>
     </div>
 </section>
+
+<section class="export-section" id="exports">
+    <h2>Power BI &amp; Data Exports</h2>
+    <p>Download the dashboard or export clean retail data for analysis in Excel, Power BI, or Python.</p>
+    <div class="export-actions">
+        <a class="action-button" href="/downloads/powerbi" download>
+            Download Power BI Dashboard
+        </a>
+        <a class="action-button secondary" href="/api/export/csv">
+            Export Analysis CSV
+        </a>
+    </div>
+</section>
+
+<section class="prediction-section" id="prediction">
+    <h2>Next Month Revenue Prediction</h2>
+    <p>Revenue forecast generated by the saved Random Forest model.</p>
+    <button id="predictionButton" type="button">Generate Prediction</button>
+    <h3 id="predictionResult">Prediction not generated yet.</h3>
+</section>
+
 <!-- AI Business Advisor Section -->
-<section class="advisor-section">
+<section class="advisor-section" id="advisor">
 
     <h2>AI Business Advisor</h2>
 
@@ -83,6 +199,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="{{ url_for('static', filename='chart.js') }}"></script>
 <script src="{{ url_for('static', filename='advisor.js') }}"></script>
+<script src="{{ url_for('static', filename='data_studio.js') }}"></script>
 
     </main>
 

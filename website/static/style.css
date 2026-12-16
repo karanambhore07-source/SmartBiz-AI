@@ -11,6 +11,10 @@ body {
     color: #1e293b;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 .dashboard {
     display: flex;
     min-height: 100vh;
@@ -44,6 +48,7 @@ body {
 
 .main-content {
     flex: 1;
+    min-width: 0;
     padding: 30px;
 }
 
@@ -94,6 +99,265 @@ body {
 
 .chart-section h2 {
     margin-bottom: 15px;
+}
+
+.export-section,
+.prediction-section,
+.upload-section {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.export-section h2,
+.prediction-section h2 {
+    margin-bottom: 10px;
+}
+
+.export-section p,
+.prediction-section p {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.action-button,
+#predictionButton {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.action-button.secondary {
+    background: #0f766e;
+}
+
+.action-button:hover,
+#predictionButton:hover {
+    filter: brightness(0.92);
+}
+
+#predictionResult {
+    color: #1e40af;
+    margin-top: 15px;
+}
+
+.upload-section {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.upload-section h2,
+.upload-section p {
+    margin-bottom: 12px;
+}
+
+#uploadForm,
+.command-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+#uploadForm label,
+.upload-section > label {
+    font-weight: 600;
+}
+
+#dataFile,
+#dashboardCommand {
+    min-width: 240px;
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px 12px;
+}
+
+#uploadButton,
+#buildDashboardButton {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#uploadButton:disabled,
+#buildDashboardButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.studio-status {
+    color: #475569;
+    margin: 12px 0;
+}
+
+.suggestion-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.suggestion-list h3 {
+    flex-basis: 100%;
+    margin-bottom: 2px;
+}
+
+.suggestion-button {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    border-radius: 20px;
+    padding: 9px 14px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.suggestion-button:hover {
+    background: #dbeafe;
+}
+
+.builder-controls {
+    margin: 22px 0;
+}
+
+.builder-controls h3 {
+    margin: 18px 0 10px;
+}
+
+.formula-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 12px 0;
+}
+
+.formula-row label,
+.slicer-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.formula-row select,
+.slicer-control select,
+.range-inputs input {
+    min-width: 150px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 9px 10px;
+    background: #ffffff;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    margin: 12px 0;
+}
+
+.slicer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.slicer-control {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 11px;
+    min-width: 0;
+}
+
+.slicer-control span {
+    text-transform: capitalize;
+}
+
+.slicer-control select {
+    width: 100%;
+    min-width: 0;
+    font-weight: 400;
+}
+
+.range-inputs {
+    display: flex;
+    gap: 7px;
+}
+
+.range-inputs input {
+    width: 50%;
+    min-width: 0;
+    font-weight: 400;
+}
+
+.studio-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.studio-kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.studio-kpi-card h3 {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.studio-kpi-card strong {
+    color: #1e40af;
+    font-size: 20px;
+}
+
+.dynamic-chart {
+    height: 400px;
+    margin-top: 22px;
+}
+
+@media (max-width: 768px) {
+    .studio-kpis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #dataFile,
+    #dashboardCommand {
+        width: 100%;
+        min-width: 0;
+    }
 }
 
 @media (max-width: 768px) {

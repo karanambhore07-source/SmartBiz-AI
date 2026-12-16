@@ -1,6 +1,6 @@
 const ctx = document.getElementById("revenueChart");
 
-if (ctx) {
+if (ctx && typeof Chart !== "undefined") {
     fetch("/api/monthly-revenue")
         .then(response => {
             if (!response.ok) {
@@ -88,3 +88,35 @@ fetch("/api/kpis")
     .catch(error => {
         console.error("KPI Error:", error);
     });
+
+const predictionButton = document.getElementById("predictionButton");
+const predictionResult = document.getElementById("predictionResult");
+
+if (predictionButton && predictionResult) {
+    predictionButton.addEventListener("click", function () {
+        predictionButton.disabled = true;
+        predictionResult.textContent = "Generating prediction...";
+
+        fetch("/api/prediction")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Prediction request failed");
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.status !== "success") {
+                    throw new Error(data.message || "Prediction unavailable");
+                }
+
+                predictionResult.textContent =
+                    "₹" + Number(data.predicted_next_month_revenue).toLocaleString("en-IN");
+            })
+            .catch(error => {
+                predictionResult.textContent = error.message;
+            })
+            .finally(() => {
+                predictionButton.disabled = false;
+            });
+    });
+}
