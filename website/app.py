@@ -10,12 +10,16 @@ from werkzeug.utils import secure_filename
 import re
 import uuid
 
-try:
-    from .db_config import DB_CONFIG
-    from .advisor.business_advisor import generate_business_insights
-except ImportError:
-    from db_config import DB_CONFIG
-    from advisor.business_advisor import generate_business_insights
+from .advisor.business_advisor import generate_business_insights
+
+DB_CONFIG = {
+    "host": os.getenv("DB_HOST"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "database": os.getenv("DB_NAME"),
+    "port": int(os.getenv("DB_PORT", "4000")),
+    "ssl_verify_cert": True
+}
 
 app = Flask(__name__)
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
